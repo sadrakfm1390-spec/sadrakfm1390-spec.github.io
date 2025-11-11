@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پورتال جامع - همه چیز در یک جا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --dark: #1e293b;
+            --light: #f1f5f9;
+            --text: #334155;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            --card-bg: #2d3748;
+            --text: #e2e8f0;
+            --light: #1a202c;
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode nav {
+            background: rgba(45,55,72,0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: slideInDown 1s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: var(--text);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h3 i {
+            color: var(--primary);
+        }
+
+        /* Digital Bubble Wrap */
+        .bubble-container {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+            padding: 1rem;
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            border-radius: 15px;
+        }
+
+        .bubble {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #e0e7ff);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .bubble:hover {
+            transform: scale(1.1);
+        }
+
+        .bubble.popped {
+            animation: pop 0.3s ease;
+            background: transparent;
+            box-shadow: none;
+            pointer-events: none;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* Calculator */
+        .calculator {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .calc-display {
+            background: rgba(255,255,255,0.9);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: left;
+            font-size: 1.5rem;
+            min-height: 50px;
+            color: var(--dark);
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .calc-btn {
+            padding: 1rem;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calc-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .calc-btn.operator {
+            background: var(--accent);
+        }
+
+        /* Color Picker */
+        .color-picker-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .color-display {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .color-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        /* Weather Widget */
+        .weather-widget {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+        }
+
+        .weather-icon {
+            font-size: 4rem;
+            margin: 1rem 0;
+        }
+
+        .temp {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        /* Todo List */
+        .todo-container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .todo-input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .todo-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .todo-btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .todo-btn:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .todo-list {
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .todo-item {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .todo-item:hover {
+            background: rgba(99, 102, 241, 0.2);
+        }
+
+        .todo-item.completed {
+            opacity: 0.5;
+            text-decoration: line-through;
+        }
+
+        .delete-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: #d63384;
+        }
+
+        /* Clock */
+        .clock {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .time-display {
+            font-size: 3rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .date-display {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        /* Music Player */
+        .music-player {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+        }
+
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .player-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .player-btn:hover {
+            background: rgba(255,255,255,0.5);
+            transform: scale(1.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: white;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(180deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(10px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-infinity"></i> پورتال جامع
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home"><i class="fas fa-home"></i> خانه</a></li>
+                <li><a href="#tools"><i class="fas fa-tools"></i> ابزارها</a></li>
+                <li><a href="#games"><i class="fas fa-gamepad"></i> بازی‌ها</a></li>
+                <li><a href="#utilities"><i class="fas fa-cog"></i> سرویس‌ها</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>به دنیای بی‌نهایت خوش آمدید!</h1>
+        <p>هر چیزی که نیاز دارید در اینجا پیدا می‌شود</p>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="grid" id="tools">
+            <!-- Digital Bubble Wrap -->
+            <div class="card">
+                <h3><i class="fas fa-circle"></i> حباب‌های دیجیتال</h3>
+                <div class="bubble-container" id="bubbleContainer"></div>
+                <p style="text-align: center; margin-top: 1rem; color: var(--text);">
+                    کلیک کنید و حباب‌ها را بترکانید!
+                </p>
+            </div>
+
+            <!-- Calculator -->
+            <div class="card">
+                <h3><i class="fas fa-calculator"></i> ماشین حساب</h3>
+                <div class="calculator">
+                    <div class="calc-display" id="calcDisplay">0</div>
+                    <div class="calc-buttons">
+                        <button class="calc-btn" onclick="clearCalc()">C</button>
+                        <button class="calc-btn" onclick="appendToCalc('/')">/</button>
+                        <button class="calc-btn" onclick="appendToCalc('*')">*</button>
+                        <button class="calc-btn" onclick="deleteLastCalc()">←</button>
+                        <button class="calc-btn" onclick="appendToCalc('7')">7</button>
+                        <button class="calc-btn" onclick="appendToCalc('8')">8</button>
+                        <button class="calc-btn" onclick="appendToCalc('9')">9</button>
+                        <button class="calc-btn operator" onclick="appendToCalc('-')">-</button>
+                        <button class="calc-btn" onclick="appendToCalc('4')">4</button>
+                        <button class="calc-btn" onclick="appendToCalc('5')">5</button>
+                        <button class="calc-btn" onclick="appendToCalc('6')">6</button>
+                        <button class="calc-btn operator" onclick="appendToCalc('+')">+</button>
+                        <button class="calc-btn" onclick="appendToCalc('1')">1</button>
+                        <button class="calc-btn" onclick="appendToCalc('2')">2</button>
+                        <button class="calc-btn" onclick="appendToCalc('3')">3</button>
+                        <button class="calc-btn operator" onclick="calculate()">=</button>
+                        <button class="calc-btn" onclick="appendToCalc('0')">0</button>
+                        <button class="calc-btn" onclick="appendToCalc('.')">.</button>
+                        <button class="calc-btn" onclick="appendToCalc('00')">00</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color Picker -->
+            <div class="card">
+                <h3><i class="fas fa-palette"></i> انتخابگر رنگ</h3>
+                <div class="color-picker-container">
+                    <div class="color-display" id="colorDisplay"></div>
+                    <input type="color" class="color-input" id="colorInput" value="#6366f1">
+                    <p id="colorCode" style="color: var(--text);">#6366f1</p>
+                </div>
+            </div>
+
+            <!-- Weather Widget -->
+            <div class="card">
+                <h3><i class="fas fa-cloud-sun"></i> وضعیت آب و هوا</h3>
+                <div class="weather-widget">
+                    <div class="weather-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="temp">28°C</div>
+                    <p>آفتابی</p>
+                    <p style="margin-top: 1rem; opacity: 0.8;">تهران، ایران</p>
+                </div>
+            </div>
+
+            <!-- Todo List -->
+            <div class="card">
+                <h3><i class="fas fa-tasks"></i> لیست کارها</h3>
+                <div class="todo-container">
+                    <div class="todo-input-group">
+                        <input type="text" class="todo-input" id="todoInput" placeholder="کار جدید...">
+                        <button class="todo-btn" onclick="addTodo()">افزودن</button>
+                    </div>
+                    <ul class="todo-list" id="todoList"></ul>
+                </div>
+            </div>
+
+            <!-- Clock -->
+            <div class="card">
+                <h3><i class="fas fa-clock"></i> ساعت و تاریخ</h3>
+                <div class="clock">
+                    <div class="time-display" id="timeDisplay">00:00:00</div>
+                    <div class="date-display" id="dateDisplay">--- --- ----</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Music Player Section -->
+        <div class="grid" id="games">
+            <div class="card">
+                <h3><i class="fas fa-music"></i> پخش‌کننده موسیقی</h3>
+                <div class="music-player">
+                    <h4>در حال پخش: آهنگ زیبا</h4>
+                    <div class="player-controls">
+                        <button class="player-btn"><i class="fas fa-backward"></i></button>
+                        <button class="player-btn" id="playBtn" onclick="togglePlay()"><i class="fas fa-play"></i></button>
+                        <button class="player-btn"><i class="fas fa-forward"></i></button>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Random Number Generator -->
+            <div class="card">
+                <h3><i class="fas fa-dice"></i> تاس انداز</h3>
+                <div style="text-align: center;">
+                    <div style="font-size: 5rem; margin: 1rem 0;" id="diceResult">🎲</div>
+                    <button class="todo-btn" onclick="rollDice()">بنداز!</button>
+                    <p style="margin-top: 1rem; color: var(--text);">عدد: <span id="diceNumber">-</span></p>
+                </div>
+            </div>
+
+            <!-- Random Quote -->
+            <div class="card">
+                <h3><i class="fas fa-quote-right"></i> نقل قول تصادفی</h3>
+                <div style="text-align: center; padding: 1rem;">
+                    <p id="quoteText" style="font-style: italic; color: var(--text); margin-bottom: 1rem;">
+                        "زندگی مثل دوچرخه سواری است، برای حفظ تعادل باید به حرکت ادامه دهی."
+                    </p>
+                    <p id="quoteAuthor" style="color: var(--primary);">- آلبرت انیشتین</p>
+                    <button class="todo-btn" onclick="newQuote()" style="margin-top: 1rem;">نقل قول جدید</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- More Tools Section -->
+        <div class="grid" id="utilities">
+            <!-- Password Generator -->
+            <div class="card">
+                <h3><i class="fas fa-key"></i> تولیدکننده رمز</h3>
+                <div style="text-align: center;">
+                    <input type="text" id="passwordOutput" readonly style="width: 100%; padding: 0.8rem; border: 2px solid var(--primary); border-radius: 10px; margin-bottom: 1rem; text-align: center;">
+                    <button class="todo-btn" onclick="generatePassword()">تولید رمز</button>
+                    <button class="todo-btn" onclick="copyPassword()" style="margin-right: 0.5rem;">کپی</button>
+                </div>
+            </div>
+
+            <!-- BMI Calculator -->
+            <div class="card">
+                <h3><i class="fas fa-weight"></i> محاسبه BMI</h3>
+                <div style="text-align: center;">
+                    <input type="number" id="weight" placeholder="وزن (کیلوگرم)" style="width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; border: 2px solid var(--primary); border-radius: 10px;">
+                    <input type="number" id="height" placeholder="قد (سانتی‌متر)" style="width: 100%; padding: 0.5rem; margin-bottom: 1rem; border: 2px solid var(--primary); border-radius: 10px;">
+                    <button class="todo-btn" onclick="calculateBMI()">محاسبه</button>
+                    <p id="bmiResult" style="margin-top: 1rem; color: var(--text); font-size: 1.2rem;"></p>
+                </div>
+            </div>
+
+            <!-- Text Counter -->
+            <div class="card">
+                <h3><i class="fas fa-font"></i> شمارنده متن</h3>
+                <div>
+                    <textarea id="textInput" placeholder="متن خود را اینجا بنویسید..." style="width: 100%; height: 100px; padding: 0.8rem; border: 2px solid var(--primary); border-radius: 10px; resize: none;"></textarea>
+                    <p style="margin-top: 1rem; color: var(--text);">
+                        کاراکتر: <span id="charCount">0</span> | 
+                        کلمه: <span id="wordCount">0</span> | 
+                        جمله: <span id="sentenceCount">0</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Initialize Bubble Wrap
+        function initBubbleWrap() {
+            const container = document.getElementById('bubbleContainer');
+            for (let i = 0; i < 48; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.onclick = function() {
+                    popBubble(this);
+                };
+                container.appendChild(bubble);
+            }
+        }
+
+        // Pop Bubble with Sound Effect
+        function popBubble(bubble) {
+            bubble.classList.add('popped');
+            playPopSound();
+            setTimeout(() => {
+                bubble.classList.remove('popped');
+            }, 1000);
+        }
+
+        // Play Pop Sound
+        function playPopSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+
+        // Calculator Functions
+        let calcDisplay = document.getElementById('calcDisplay');
+        let calcValue = '0';
+
+        function updateCalcDisplay() {
+            calcDisplay.textContent = calcValue;
+        }
+
+        function clearCalc() {
+            calcValue = '0';
+            updateCalcDisplay();
+        }
+
+        function appendToCalc(value) {
+            if (calcValue === '0' && value !== '.') {
+                calcValue = value;
+            } else {
+                calcValue += value;
+            }
+            updateCalcDisplay();
+        }
+
+        function deleteLastCalc() {
+            if (calcValue.length > 1) {
+                calcValue = calcValue.slice(0, -1);
+            } else {
+                calcValue = '0';
+            }
+            updateCalcDisplay();
+        }
+
+        function calculate() {
+            try {
+                calcValue = eval(calcValue).toString();
+                updateCalcDisplay();
+            } catch (e) {
+                calcValue = 'Error';
+                updateCalcDisplay();
+                setTimeout(() => {
+                    calcValue = '0';
+                    updateCalcDisplay();
+                }, 1500);
+            }
+        }
+
+        // Color Picker
+        const colorInput = document.getElementById('colorInput');
+        const colorDisplay = document.getElementById('colorDisplay');
+        const colorCode = document.getElementById('colorCode');
+
+        colorInput.addEventListener('input', function() {
+            colorDisplay.style.background = this.value;
+            colorCode.textContent = this.value.toUpperCase();
+        });
+
+        // Initialize color
+        colorDisplay.style.background = colorInput.value;
+
+        // Todo List
+        let todos = [];
+
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim();
+            
+            if (text) {
+                todos.push({ text, completed: false });
+                input.value = '';
+                renderTodos();
+                showNotification('کار با موفقیت اضافه شد!');
+            }
+        }
+
+        function renderTodos() {
+            const list = document.getElementById('todoList');
+            list.innerHTML = '';
+            
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+                li.innerHTML = `
+                    <span onclick="toggleTodo(${index})">${todo.text}</span>
+                    <button class="delete-btn" onclick="deleteTodo(${index})">حذف</button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function toggleTodo(index) {
+            todos[index].completed = !todos[index].completed;
+            renderTodos();
+        }
+
+        function deleteTodo(index) {
+            todos.splice(index, 1);
+            renderTodos();
+            showNotification('کار حذف شد!');
+        }
+
+        // Clock
+        function updateClock() {
+            const now = new Date();
+            const time = now.toLocaleTimeString('fa-IR');
+            const date = now.toLocaleDateString('fa-IR', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            document.getElementById('timeDisplay').textContent = time;
+            document.getElementById('dateDisplay').textContent = date;
+        }
+
+        // Music Player
+        let isPlaying = false;
+        let progress = 0;
+
+        function togglePlay() {
+            const playBtn = document.getElementById('playBtn');
+            const progressBar = document.getElementById('progress');
+            
+            isPlaying = !isPlaying;
+            
+            if (isPlaying) {
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                simulateProgress();
+            } else {
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        }
+
+        function simulateProgress() {
+            if (isPlaying && progress < 100) {
+                progress += 0.5;
+                document.getElementById('progress').style.width = progress + '%';
+                setTimeout(simulateProgress, 100);
+            } else if (progress >= 100) {
+                progress = 0;
+                isPlaying = false;
+                document.getElementById('playBtn').innerHTML = '<i class="fas fa-play"></i>';
+            }
+        }
+
+        // Dice Roll
+        function rollDice() {
+            const dice = document.getElementById('diceResult');
+            const number = document.getElementById('diceNumber');
+            const result = Math.floor(Math.random() * 6) + 1;
+            
+            const diceIcons = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+            
+            dice.style.transform = 'rotate(720deg)';
+            setTimeout(() => {
+                dice.textContent = diceIcons[result - 1];
+                number.textContent = result;
+                dice.style.transform = 'rotate(0deg)';
+            }, 300);
+        }
+
+        // Quotes
+        const quotes = [
+            { text: "زندگی مثل دوچرخه سواری است، برای حفظ تعادل باید به حرکت ادامه دهی.", author: "آلبرت انیشتین" },
+            { text: "موفقیت نهایی نتیجه تلاش‌های کوچک روزانهست.", author: "رابرت کولیر" },
+            { text: "راهی برای موفقیت وجود ندارد، راه موفقیت را خود می‌سازید.", author: "ورجینیا ساتیر" },
+            { text: "بهترین زمان برای کاشت درخت ۲۰ سال پیش بود. دومین زمان حالا است.", author: "ضرب‌المثل چینی" },
+            { text: "فقط کسانی که ریسک می‌کنند می‌توانند بفهمند که چقدر می‌توانند از زندگی لذت ببرند.", author: "ناپلئون هیل" }
+        ];
+
+        function newQuote() {
+            const quote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quoteText').textContent = `"${quote.text}"`;
+            document.getElementById('quoteAuthor').textContent = `- ${quote.author}`;
+        }
+
+        // Password Generator
+        function generatePassword() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+            let password = '';
+            
+            for (let i = 0; i < 12; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            document.getElementById('passwordOutput').value = password;
+            showNotification('رمز جدید تولید شد!');
+        }
+
+        function copyPassword() {
+            const passwordInput = document.getElementById('passwordOutput');
+            passwordInput.select();
+            document.execCommand('copy');
+            showNotification('رمز کپی شد!');
+        }
+
+        // BMI Calculator
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value) / 100;
+            
+            if (weight && height) {
+                const bmi = (weight / (height * height)).toFixed(1);
+                let status = '';
+                
+                if (bmi < 18.5) status = 'کمبود وزن';
+                else if (bmi < 25) status = 'وزن نرمال';
+                else if (bmi < 30) status = 'اضافه وزن';
+                else status = 'چاقی';
+                
+                document.getElementById('bmiResult').innerHTML = `BMI: ${bmi}<br>وضعیت: ${status}`;
+            } else {
+                showNotification('لطفاً وزن و قد را وارد کنید!');
+            }
+        }
+
+        // Text Counter
+        document.getElementById('textInput').addEventListener('input', function() {
+            const text = this.value;
+            const charCount = text.length;
+            const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const sentenceCount = text.trim() ? text.split(/[.!?]+/).filter(s => s.trim()).length : 0;
+            
+            document.getElementById('charCount').textContent = charCount;
+            document.getElementById('wordCount').textContent = wordCount;
+            document.getElementById('sentenceCount').textContent = sentenceCount;
+        });
+
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('themeIcon');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        }
+
+        // Notification System
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            initBubbleWrap();
+            updateClock();
+            setInterval(updateClock, 1000);
+            
+            // Add enter key support for todo
+            document.getElementById('todoInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addTodo();
+                }
+            });
+            
+            // Smooth scroll for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+            
+            showNotification('به پورتال جامع خوش آمدید!');
+        });
+    </script>
+</body>
+</html>
